@@ -2,20 +2,18 @@
 
 SliceTask is a 100% client-side, privacy-focused task manager that helps you slice big goals into actionable steps using AI. It combines a robust Kanban board with a Pomodoro timer and seamless Google Drive synchronization.
 
-![SliceTask Banner](https://via.placeholder.com/1200x600?text=SliceTask+Coming+Soon)
-
 ## ✨ Features
 
-- **BYOK AI Integration**: Use your own Gemini or Groq API keys for infinite task breakdowns.
+- **BYOK AI Integration**: Use your own Gemini or Groq API keys for AI task breakdowns.
 - **Persistent Kanban**: Drag-and-drop workflow that saves instantly to your browser's IndexedDB.
 - **Accurate Pomodoro**: A Web Worker-powered timer that stays precise even in background tabs.
-- **Cloud Sync**: Optional, encrypted backup to your personal Google Drive (appDataFolder).
-- **Offline First**: Works entirely offline as a Progressive Web App (PWA).
-- **Privacy Native**: Your data and API keys never leave your browser.
+- **Cloud Sync**: Optional backup to the hidden appDataFolder of your own Google Drive.
+- **Offline First**: Installable PWA; the board and timer work offline (AI breakdowns and Drive sync need a connection).
+- **No Backend**: Tasks and API keys are stored in your browser. Requests go directly from the browser to the AI provider you choose and, if enabled, to Google Drive.
 
 ## 🚀 Tech Stack
 
-- **Framework**: React 18 (Vite)
+- **Framework**: React 19 (Vite)
 - **Language**: TypeScript (Strict Mode)
 - **State**: Zustand (with Persist Middleware)
 - **Database**: Dexie.js (IndexedDB)
@@ -26,7 +24,7 @@ SliceTask is a 100% client-side, privacy-focused task manager that helps you sli
 ## 🛠️ Getting Started
 
 ### Prerequisites
-- Node.js (v18+)
+- Node.js 20.19+ or 22.12+ (required by Vite 8)
 - npm or pnpm
 
 ### Installation
@@ -48,11 +46,12 @@ To enable task breakdowns, go to **Settings > AI Provider**:
 - **Groq**: Get a key from the [Groq Console](https://console.groq.com/).
 
 ### Google Drive Sync
-To enable cloud sync, you must provide a Google Client ID in the code (`src/services/drive/auth.ts`):
+Drive sync is optional. It is enabled when the `VITE_GOOGLE_CLIENT_ID` environment variable is set at build time (read in `src/App.tsx`); without it the Cloud Sync settings show "Google Client ID not configured".
 1. Create a project in the [Google Cloud Console](https://console.cloud.google.com/).
 2. Enable the **Google Drive API**.
 3. Configure the OAuth consent screen with the `drive.appdata` scope.
-4. Create an OAuth 2.0 Client ID (Web Application) and add your domain to "Authorized JavaScript origins".
+4. Create an OAuth 2.0 Client ID (Web Application) and add your domain (and `http://localhost:5173` for development) to "Authorized JavaScript origins".
+5. Copy `.env.example` to `.env` and set `VITE_GOOGLE_CLIENT_ID` to that client ID. For a hosted build, set the same variable in your hosting provider's environment settings.
 
 ## ⌨️ Keyboard Shortcuts
 
