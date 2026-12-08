@@ -82,7 +82,6 @@ export const useAIStore = create<AIState>()(
 
           if (activeHistoryId) {
             // Update existing entry instead of creating new one
-            console.log('Updating existing history entry:', activeHistoryId)
             const existingEntry = get().history.find(h => h.id === activeHistoryId)
             if (existingEntry) {
               const updatedEntry: PromptHistoryEntry = {
@@ -110,7 +109,6 @@ export const useAIStore = create<AIState>()(
               createdAt: Date.now(),
             }
 
-            console.log('Creating new history entry:', boardName)
             await db.promptHistory.add(historyEntry)
             set((state) => ({ 
               history: [historyEntry, ...state.history]
@@ -216,10 +214,8 @@ export const useAIStore = create<AIState>()(
         const { addToast } = useToastStore.getState()
 
         try {
-          console.log('Loading history entry:', entry.name, 'ID:', id)
           // Save current board if not empty
           if (tasks.length > 0) {
-            console.log('Current board not empty, archiving first...')
             await get().archiveCurrentBoard(currentBoardName, true)
           } else {
             await resetData()
@@ -232,7 +228,6 @@ export const useAIStore = create<AIState>()(
           const isArchivedBoard = items.length > 0 && 'status' in items[0]
 
           if (isArchivedBoard) {
-            console.log('Restoring archived board with full data')
             const tasksWithNewIds = items.map((t: any) => ({
               ...t,
               id: crypto.randomUUID(),
@@ -240,7 +235,6 @@ export const useAIStore = create<AIState>()(
             }))
             await restoreTasks(tasksWithNewIds)
           } else {
-            console.log('Restoring AI suggestions')
             const newTasks = items.map((item: any) => ({
               id: crypto.randomUUID(),
               title: item.title,
